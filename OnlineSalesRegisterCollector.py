@@ -20,7 +20,7 @@ class OnlineSalesRegisterCollector:
 
 #2.
     def add_item_to_cheque(self, name):
-        if len(name)==0 or len(name>40):
+        if len(name) == 0 or len(name) > 40:
             raise ValueError('Нельзя добавить товар, если в его названии нет символов или их больше 40')
         elif name not in self.__item_price:
             raise NameError('Позиция отсутствует в товарном справочнике')
@@ -38,16 +38,12 @@ class OnlineSalesRegisterCollector:
 
 #4.
     def check_amount(self):
-        total = []
-        for item in name_items:
-            if item in item_price:
-                total.append(item_price[item])
-        
-            sum_total = sum(total)
+        total = [self.__item_price[item] for item in self.__name_items]
+        sum_total = sum(total)
 
-            if self.__number_items > 10:
-                sum_total *0.9
-            return sum_total
+        if self.__number_items > 10:
+            sum_total *=0.9
+        return sum_total
     
 #5.
     def twenty_percent_tax_calculation(self):
